@@ -14,6 +14,8 @@
   const maanden = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
   const datum = d => { const [y, m, dd] = d.split("-").map(Number); return `${dd} ${maanden[m - 1]} ${y}`; };
   const dagNaam = id => (S.dagen.find(d => d.id === id) || {}).naam || "";
+  // Tekst veilig maken en e-mailadressen klikbaar maken
+  const txt = s => esc(s).replace(/[\w.+-]+@[\w-]+\.[\w.]+\w/g, m => `<a href="mailto:${m}">${m}</a>`);
 
   // ---------- Header & footer (op elke pagina hetzelfde) ----------
   const menu = [
@@ -120,6 +122,17 @@
         </article>`;
     }).join("");
 
+    $("over").innerHTML = `
+      <div class="over-text">
+        <h2>Overdreven Kitsch</h2>
+        ${S.over.map(p => `<p>${esc(p)}</p>`).join("")}
+      </div>
+      ${S.quote ? `<figure class="quote">
+        <blockquote>${esc(S.quote.tekst)}</blockquote>
+        <figcaption>${esc(S.quote.wie)}</figcaption>
+      </figure>` : ""}`;
+    $("sfeer").innerHTML = S.sfeer.map(f => `<img src="${esc(f.foto)}" alt="${esc(f.alt)}" loading="lazy">`).join("");
+
     $("eds").innerHTML = S.edities.map(e => `
       <article class="ed">
         <p class="year">${esc(e.jaar)}</p>
@@ -177,8 +190,22 @@
 
   // ---------- Locatie ----------
   if (page === "locatie") {
-    $("loc-text").textContent = S.locatie.tekst;
-    Object.assign($("maps"), { href: S.locatie.mapsUrl, target: "_blank", rel: "noopener" });
+    const L = S.locatie;
+    if (L.bekend) {
+      $("loc-text").textContent = L.tekst;
+      $("loc-card").innerHTML = `
+        <p class="pin-big">${esc(L.naam)}</p>
+        <p>${esc(L.adres)}</p>
+        ${L.navigeer ? `<p class="pin-hint">Navigeer naar: <strong>${esc(L.navigeer)}</strong></p>` : ""}`;
+      if (L.mapsUrl) Object.assign($("maps"), { href: L.mapsUrl, target: "_blank", rel: "noopener" });
+      else $("maps").remove();
+    } else {
+      $("loc-text").innerHTML = `De locatie van ODK-FEST ${esc(S.editie)} maken we binnenkort bekend. Volg ons op ${S.socials.slice(0, 2).map(s => ext(s.url, s.naam)).join(" of ")} om het als eerste te weten.`;
+      $("loc-card").innerHTML = `
+        <p class="pin-big">Nog even geduld…</p>
+        <p>Ergens in <span>${esc(S.plaats)}</span>. Meer verklappen we nog niet.</p>`;
+      $("maps").remove();
+    }
   }
 
   // ---------- Partners ----------
@@ -196,11 +223,21 @@
 
   // ---------- FAQ ----------
   if (page === "faq") {
+    $("faq-nav").innerHTML = S.faq.map(c => `<a href="#${slug(c.categorie)}">${esc(c.categorie)}</a>`).join("") +
+      (S.huisregels.length ? `<a href="#huisregels">Huisregels</a>` : "");
     $("faq-list").innerHTML = S.faq.length
-      ? S.faq.map(f => `<details><summary>${esc(f.vraag)}</summary><p>${esc(f.antwoord)}</p></details>`).join("")
+      ? S.faq.map(c => `
+        <section class="faq-cat" id="${slug(c.categorie)}">
+          <h2>${esc(c.categorie)}</h2>
+          ${c.vragen.map(f => `<details><summary>${esc(f.vraag)}</summary><p>${txt(f.antwoord)}</p></details>`).join("")}
+        </section>`).join("")
       : `<p class="note">De veelgestelde vragen voor ${esc(S.editie)} volgen binnenkort.</p>`;
-    $("rules").outerHTML = S.huisregels.length
-      ? `<ol id="rules">${S.huisregels.map(r => `<li>${esc(r)}</li>`).join("")}</ol>`
+    $("rules").innerHTML = S.huisregels.length
+      ? S.huisregels.map((h, i) => `
+        <article class="rule-card">
+          <h3><span>${i + 1}</span>${esc(h.titel)}</h3>
+          <ul>${h.regels.map(r => `<li>${txt(r)}</li>`).join("")}</ul>
+        </article>`).join("")
       : `<p class="note">De huisregels voor ${esc(S.editie)} volgen binnenkort.</p>`;
   }
 }

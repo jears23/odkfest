@@ -67,9 +67,36 @@ const SITE = {
     ]}
   ],
 
+  // Over ODK (homepagina)
+  over: [
+    "ODK-FEST is in enkele jaren uitgegroeid tot het warmste, gekste en snelst groeiende festival van Maasmechelen.",
+    "Wat begon met een geïmproviseerd podium en een handvol vrienden, is vandaag een tweedaags themafestival waar duizenden bezoekers in de gekste outfits samenkomen om te lachen, te feesten en te genieten van muziek in alle stijlen."
+  ],
+  quote: {
+    tekst: "Wat maakt ODK-Fest zo buitengewoon? Het is geworteld in het hart van een familie en wordt gedragen door nauwe vriendschappen. De warmte, de persoonlijke touch en het gevoel van samenzijn maken van ODK-Fest een festival waar iedereen onvergetelijke herinneringen aan overhoudt.",
+    wie: "Organisator Toon Opdekamp in HBVL"
+  },
+
+  // Sfeerbeelden op de homepagina (eerste foto wordt groot getoond)
+  sfeer: [
+    { foto: "img/sfeer-1.jpg", alt: "De verlichte ODK-letters 's avonds op het festivalterrein" },
+    { foto: "img/sfeer-2.jpg", alt: "Een volle tent voor het podium" },
+    { foto: "img/sfeer-3.jpg", alt: "Feestvierders in kitscherige outfits" },
+    { foto: "img/sfeer-4.jpg", alt: "Het festivalterrein met lichtjes bij zonsondergang" },
+    { foto: "img/sfeer-5.jpg", alt: "Bezoekers poseren bij de grote witte ODK-letters" },
+    { foto: "img/sfeer-6.jpg", alt: "Lichtshow boven het publiek in de tent" },
+    { foto: "img/sfeer-7.jpg", alt: "Een groep in disco-outfits met pruiken" },
+    { foto: "img/sfeer-8.jpg", alt: "De verlichte festivaltent in de schemering" }
+  ],
+
+  // Locatie. Zet bekend op true zodra de locatie aangekondigd is en vul de velden in.
   locatie: {
-    tekst: "Het festival vindt plaats op de festivalweide achter de Ganzenpoelstraat in Maasmechelen. Navigeer naar de Elisabeth Gruytersdreef en volg vanaf daar de borden.",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Elisabeth+Gruytersdreef+Maasmechelen"
+    bekend: false,
+    naam: "",          // bv. "Festivalweide"
+    adres: "",         // bv. "achter de Ganzenpoelstraat, Maasmechelen"
+    navigeer: "",      // straat voor de gps, bv. "Elisabeth Gruytersdreef"
+    tekst: "",         // korte uitleg, hoe je er geraakt
+    mapsUrl: ""        // link naar Google Maps
   },
 
   /*
@@ -79,8 +106,117 @@ const SITE = {
   partners: [],
   sponsordossierUrl: "",
 
-  // FAQ: { vraag: "...", antwoord: "..." }
-  faq: [],
-  // Huisregels: één regel per item
-  huisregels: []
+  /*
+    FAQ, per categorie: { categorie: "...", vragen: [ { vraag: "...", antwoord: "..." } ] }
+    Een e-mailadres in een antwoord wordt vanzelf een klikbare link.
+  */
+  faq: [
+    { categorie: "Algemeen", vragen: [
+      { vraag: "Waar en wanneer vindt ODK-FEST plaats?", antwoord: "ODK-FEST is een tweedaags themafestival in Maasmechelen. De data en de locatie van de editie 2027 maken we binnenkort bekend via deze website en onze socials." }
+    ]},
+    { categorie: "Toegang", vragen: [
+      { vraag: "Vanaf welk tijdstip is het terrein toegankelijk?", antwoord: "De openingsuren maken we bekend samen met de timetable." },
+      { vraag: "Kan ik het festival verlaten en later terugkomen?", antwoord: "Binnen = binnen! Zodra je het festivalterrein verlaat, kan je niet meer terug binnen en is je ticket niet meer geldig." }
+    ]},
+    { categorie: "Tickets", vragen: [
+      { vraag: "Waar kan ik tickets kopen?", antwoord: "Tickets koop je online, via de knop \"Tickets\" op deze website of via de link in de bio van onze Facebook, Instagram en TikTok. De ticketverkoop voor 2027 is nog niet gestart." },
+      { vraag: "Hoeveel kosten de tickets?", antwoord: "De prijzen maken we bekend bij de start van de ticketverkoop. Tip: een weekendticket is voordeliger dan twee losse dagtickets." },
+      { vraag: "Moet ik mijn ticket afdrukken?", antwoord: "Nee, een digitale versie op je smartphone volstaat. Download je ticket op voorhand om problemen met slecht bereik te vermijden. Een screenshot werkt ook." },
+      { vraag: "Kan ik last minute nog een ticket kopen aan de ingang?", antwoord: "Nee. Als er nog tickets beschikbaar zijn, kan je die enkel via onze online ticketshop kopen. Aan de ingang worden geen tickets verkocht, dus koop je ticket zeker op voorhand." },
+      { vraag: "Ik ben mijn ticket kwijt, wat nu?", antwoord: "Neem contact op via organisatie@odkfest.be. We helpen je zo snel mogelijk verder." },
+      { vraag: "Ik heb een verkeerd e-mailadres opgegeven. Wie kan me helpen?", antwoord: "Neem contact op via organisatie@odkfest.be. We helpen je zo snel mogelijk verder." }
+    ]},
+    { categorie: "Bereikbaarheid & parking", vragen: [
+      { vraag: "Hoe geraak ik op het festival?", antwoord: "Zodra de locatie van 2027 bekend is, vind je de route en het adres voor je gps op de pagina Locatie." },
+      { vraag: "Is er een fietsenstalling?", antwoord: "Ja, aan de ingang van het festivalterrein is er een fietsenstalling." },
+      { vraag: "Waar kan ik mijn wagen parkeren?", antwoord: "Er is een betalende parking vlak bij het festivalterrein. Volg de bewegwijzering bij aankomst." }
+    ]},
+    { categorie: "Eten & drinken", vragen: [
+      { vraag: "Hoe betaal ik eten en drinken?", antwoord: "Met eet- en drankbonnen. Die koop je op het festivalterrein aan onze bonnenautomaten, met cash of bankkaart." },
+      { vraag: "Is er eten?", antwoord: "Ja, er zijn meerdere foodstands met voor elk wat wils. Alles betaal je met bonnen." },
+      { vraag: "Mag ik eten of drinken meebrengen?", antwoord: "Nee, eigen eten en drank zijn niet toegestaan op het festivalterrein." },
+      { vraag: "Hoe werkt het bekersysteem?", antwoord: "Bij binnenkomst krijg je een gratis eco-bon. Die geldt als waarborg voor een herbruikbare beker. Verlies je je eco-bon, dan betaal je één extra drankbon om toch een beker te krijgen." }
+    ]},
+    { categorie: "Festivalbeleving", vragen: [
+      { vraag: "Is er een dresscode?", antwoord: "JAAA! Hoe gekker hoe beter. We verwachten je beide dagen in je meest kitscherige outfit!" },
+      { vraag: "Zijn er oordoppen?", antwoord: "Ja, aan elke bar krijg je gratis oordoppen." },
+      { vraag: "Is er een vestiaire?", antwoord: "Nee, er is geen vestiaire op het terrein." }
+    ]},
+    { categorie: "Regels & veiligheid", vragen: [
+      { vraag: "Is het festival toegankelijk voor minderjarigen?", antwoord: "ODK-FEST is toegankelijk voor alle leeftijden. Bezoekers jonger dan 16 jaar moeten wel begeleid worden door een volwassene." },
+      { vraag: "Mag ik roken op het terrein?", antwoord: "Roken mag enkel in de aangeduide rookzones. Hou rekening met de andere bezoekers." },
+      { vraag: "Zijn er bagagecontroles aan de ingang?", antwoord: "Ja, er kunnen op elk moment bagagecontroles gebeuren." },
+      { vraag: "Wat gebeurt er bij ongepast gedrag?", antwoord: "Bij ongepast, gewelddadig of grensoverschrijdend gedrag word je van het terrein verwijderd en worden indien nodig de hulpdiensten verwittigd. Respecteer elkaar!" }
+    ]},
+    { categorie: "Praktisch", vragen: [
+      { vraag: "Is er medische hulp?", antwoord: "Ja, er is een EHBO-post met professionele hulpverleners. Spreek hen gerust aan als je hulp nodig hebt." },
+      { vraag: "Wat bij slecht weer?", antwoord: "Het weer houdt ons niet tegen, dus kies je outfit slim. De mainstage is volledig overdekt en er zijn nog enkele extra overdekte zones op het terrein." },
+      { vraag: "Iets verloren op ODK-FEST?", antwoord: "Mail naar organisatie@odkfest.be met een zo duidelijk mogelijke beschrijving van wat je kwijt bent. Als we je spullen gevonden hebben, nemen we zo snel mogelijk contact met je op." },
+      { vraag: "Wordt er gefilmd of gefotografeerd?", antwoord: "Ja. Door het terrein te betreden ga je ermee akkoord dat je gefotografeerd of gefilmd kan worden voor promotionele doeleinden." }
+    ]}
+  ],
+
+  // Huisregels, per onderdeel: { titel: "...", regels: [ "...", "..." ] }
+  huisregels: [
+    { titel: "Algemeen", regels: [
+      "Door het festivalterrein te betreden ga je akkoord met deze huisregels en aansprakelijkheidsvoorwaarden. Ze gelden voor alle bezoekers, medewerkers, artiesten en leveranciers.",
+      "Het festival vindt plaats op een openluchtweide. Natuurlijke omstandigheden zoals oneffen terrein, modder, stof en het weer horen daarbij."
+    ]},
+    { titel: "Toegang & tickets", regels: [
+      "Een geldig ticket is vereist voor toegang.",
+      "Tickets worden niet terugbetaald.",
+      "De organisatie kan de toegang weigeren bij ongepast gedrag, dronkenschap of gevaarlijke situaties, zonder terugbetaling.",
+      "Aan de ingang kan een bagage- en fouillecontrole plaatsvinden. Wie dit weigert, kan de toegang ontzegd worden."
+    ]},
+    { titel: "Aansprakelijkheid", regels: [
+      "De organisatie is niet aansprakelijk voor verlies, diefstal of beschadiging van persoonlijke bezittingen.",
+      "Je betreedt het terrein op eigen risico.",
+      "De organisatie is niet verantwoordelijk voor ongevallen veroorzaakt door derden of door het niet naleven van de huisregels, behalve bij opzet of zware fout van de organisatie."
+    ]},
+    { titel: "Artiesten & programma", regels: [
+      "Het programma kan op elk moment wijzigen, zonder recht op terugbetaling.",
+      "Optredens van artiesten kunnen niet gegarandeerd worden. Annuleringen of wijzigingen geven geen recht op compensatie."
+    ]},
+    { titel: "Veiligheid & gedrag", regels: [
+      "Volg altijd de instructies van security en organisatie.",
+      "Agressie, discriminatie, vandalisme of gevaarlijk gedrag leidt tot onmiddellijke verwijdering, zonder terugbetaling.",
+      "Crowdsurfen, stagediven en andere risicovolle handelingen zijn verboden.",
+      "Eigen alcohol, glas, wapens en gevaarlijke voorwerpen zijn verboden.",
+      "Aan minderjarigen vanaf 16 jaar schenken we enkel bier of wijn. Sterkere drank wordt niet geschonken aan minderjarigen.",
+      "Gebruik, bezit of verhandelen van drugs is strikt verboden en wordt gemeld aan de bevoegde diensten.",
+      "Roken (ook e-sigaretten) mag enkel in de voorziene zones.",
+      "Huisdieren zijn niet toegelaten, met uitzondering van erkende assistentiehonden."
+    ]},
+    { titel: "Weer & overmacht", regels: [
+      "Het festival gaat door bij elk weer, behalve wanneer de veiligheid niet gegarandeerd kan worden.",
+      "Bezoekers zorgen zelf voor aangepaste kleding en schoenen.",
+      "Bij extreem weer kan de organisatie het terrein tijdelijk of volledig ontruimen.",
+      "Bij overmacht (o.a. overheidsmaatregelen, natuurramp, stroomuitval, terreurdreiging) kan het festival ingekort, gewijzigd of geannuleerd worden zonder recht op schadevergoeding."
+    ]},
+    { titel: "Parking & fietsenstalling", regels: [
+      "Parkeren en fietsen stallen gebeurt op eigen risico.",
+      "De organisatie is niet aansprakelijk voor schade, diefstal of ongevallen op de parking of in de fietsenstalling.",
+      "Volg altijd de aanwijzingen van de parkeerwachters."
+    ]},
+    { titel: "Foto & video", regels: [
+      "Door het terrein te betreden stem je ermee in dat je op foto's en video's kan verschijnen die voor promotie gebruikt worden.",
+      "Professioneel foto- of videomateriaal maken mag enkel met schriftelijke toestemming.",
+      "Wil je niet herkenbaar in beeld komen of wil je dat beeldmateriaal verwijderd wordt? Neem contact op via organisatie@odkfest.be."
+    ]},
+    { titel: "Gezondheid & hygiëne", regels: [
+      "Er is EHBO aanwezig. Volg hun instructies bij medische problemen.",
+      "Bezoekers met gezondheidsproblemen schatten zelf de risico's in."
+    ]},
+    { titel: "Milieu & terrein", regels: [
+      "Respecteer het terrein, de natuur en de omgeving.",
+      "Gooi afval in de voorziene vuilnisbakken.",
+      "Afgesloten zones betreden is verboden."
+    ]},
+    { titel: "Toepasselijk recht", regels: [
+      "Op deze huisregels is het Belgisch recht van toepassing. Bij geschillen zijn enkel de rechtbanken bevoegd van het arrondissement waar het festival plaatsvindt."
+    ]},
+    { titel: "Contact", regels: [
+      "Vragen of opmerkingen? Mail naar organisatie@odkfest.be."
+    ]}
+  ]
 };
