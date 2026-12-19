@@ -101,5 +101,5 @@ gebruiker en verwerk opmerkingen.
 4. Commit (de repo heeft al de juiste identiteit, jears23 met noreply-adres) met een bericht
    zoals "Nieuws van de socials: <kort>", schrijf het bericht naar een bestand zonder BOM en
    gebruik `git commit -F`. Push naar `main`.
-5. Wacht ~1 minuut en controleer dat https://jears23.github.io/odkfest/ de nieuwe inhoud toont.
+5. Wacht ~1 minuut en controleer dat https://www.odkfest.be/ de nieuwe inhoud toont.
 6. Meld kort wat er nu op de site staat en wat je genegeerd hebt.
