@@ -62,11 +62,28 @@ Regels:
   vrijwilligers, privé-telefoonnummers. De repo is publiek en git onthoudt alles.
 - Spreken posts elkaar tegen (bv. datum gewijzigd), dan geldt de nieuwste; meld dit.
 
-Foto's: zet ze in `img/` met een korte naam (`artiest-naam.jpg`, `locatie.jpg`), max 1600px:
-`powershell -NoProfile -File .claude/skills/social-sync/resize.ps1 -src <bron> -out img/<naam>.jpg`.
-Kun je een foto niet zelf bewaren, vraag de gebruiker om ze in een map te zetten. Gebruik
-geen posterafbeeldingen met datums of teksten erin als artiestfoto als er een betere is.
+Foto's: **altijd downloaden** (de gebruiker gaf daar toestemming voor) en in `img/` zetten.
+- Haal in Claude in Chrome per foto de grootste `srcset`-URL op (carrousels: klik door met de
+  knop "Volgende" / "Ga terug" en verzamel per stap, want Instagram laadt slides lui). Toon geen
+  URL's met querystrings in tool-output; bewaar ze in een `window`-variabele.
+- Download in de pagina: `fetch(src)` → blob → `<a download="odk-social-<naam>.jpg">` klikken.
+  Automatische downloads zijn in Chrome toegestaan voor instagram.com en cdninstagram.com, dus
+  meerdere downloads na elkaar werken. Komt er toch iets niet aan in `C:\Users\joren\Downloads`,
+  vraag de gebruiker die toestemming te controleren (Chrome-instellingen > Site-instellingen >
+  Automatische downloads).
+- Artiestposters van ODK (1080x1440, roze met luipaardhart): knip de foto uit het hart, zonder
+  datum en naam: `powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/social-sync/crop.ps1 -src <bron> -out img/artiest-<naam>.jpg -x 180 -y 270 -w 720 -h 720`
+  en bekijk het resultaat (schuif y/h op als er tekst in beeld komt).
+- Andere foto's: max 1600px met `resize.ps1 -src <bron> -out img/<naam>.jpg`.
+- Bestandsnamen kort en zonder spaties: `artiest-john-tana.jpg`, `locatie.jpg`.
 
+Artiestenintro's: zoek het eigen account van de artiest op (getagd in de post) en eventueel de
+website uit hun bio. Gebruik alleen wat daar staat (bekende nummers, prijzen, waar ze speelden);
+geen e-mailadressen of boekingsgegevens overnemen.
+
+Thema's en teasers: "The final chapter" is de themanaam van 2027, níet de laatste editie.
+Presenteer zulke titels als thema, nooit als afscheid, tenzij de gebruiker het bevestigt.
+Het thema staat in `thema` in `content.js` en verschijnt onder de titel op de homepagina.
 ## 4. Voorstel tonen en wachten
 
 Toon vóór je iets wijzigt een overzicht: per post de datum, het platform, wat je ermee doet

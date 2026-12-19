@@ -5,7 +5,9 @@
 const SITE = {
   editie: "2027",
   // Laat leeg zolang de data niet vastliggen, bv. "16 & 17 juli 2027"
-  data: "",
+  data: "16 & 17 juli 2027",
+  // Thema of naam van deze editie, verschijnt onder de titel op de homepagina. Leeg = niets tonen.
+  thema: "The final chapter",
   plaats: "Maasmechelen",
   // Link naar de ticketverkoop. Leeg = knop toont "Tickets binnenkort".
   ticketUrl: "",
@@ -22,8 +24,8 @@ const SITE = {
   // Festivaldagen. Elke artiest verwijst met "dag" naar een id hieronder.
   // Zet er de datum bij zodra die vastligt, bv. "Vrijdag 16 juli".
   dagen: [
-    { id: "vr", naam: "Vrijdag" },
-    { id: "za", naam: "Zaterdag" }
+    { id: "vr", naam: "Vrijdag 16 juli" },
+    { id: "za", naam: "Zaterdag 17 juli" }
   ],
 
   /*
@@ -38,6 +40,11 @@ const SITE = {
     - intro: korte voorstelling (een paar zinnen).
   */
   artiesten: [
+    { naam: "John Tana", dag: "vr", aangekondigd: "2026-12-13", foto: "img/artiest-john-tana.jpg", intro: "Back like he never left! John Tana keert terug naar ODK. Met feestnummers als 'L'Amour auwhoer' zet hij gegarandeerd de hele tent in polonaise." },
+    { naam: "Rutger van Barneveld", dag: "za", aangekondigd: "2026-12-13", foto: "img/artiest-rutger-van-barneveld.jpg", intro: "Bekend van de meezingers 'Helena 2.0' en 'Zwoele zomernachten'. Zet je stem maar alvast klaar, want deze worden keihard meegebruld." },
+    { naam: "Dino", dag: "za", aangekondigd: "2026-12-13", foto: "img/artiest-dino.jpg", intro: "Dino, alias Nore Lauwers, won MNM Start To DJ 2026 en noemt zichzelf 'your ultimate girls night dj'. Op MNM hoor je haar in 'F*ck de dinsdagdip'." },
+    { naam: "Lethal MG", dag: "za", aangekondigd: "2026-12-13", foto: "img/artiest-lethal-mg.jpg", intro: "Belgische jumpstyle-DJ en producer, al sinds 2004 actief in de harddance-scene. Hij mixt razendsnel met extra vocals erbovenop, waardoor zijn sets voelen als één grote live-mashup. Speelde al op Reverze, Tomorrowland en Flashback." },
+    { naam: "Radio Ronny & Tonny", dag: "za", aangekondigd: "2026-12-13", foto: "img/artiest-radio-ronny-tonny.jpg", intro: "Dikke fiejest met de golden oldies: sixties, seventies en eighties all the way. Van een stevige rock-'n-roll en een goeie swing tot een sexy slow." }
   ],
 
   /*
@@ -47,10 +54,20 @@ const SITE = {
     - foto, link en linkLabel zijn optioneel.
   */
   nieuws: [
+    { datum: "2026-12-13", type: "tickets", titel: "Eerste tickets binnenkort online", tekst: "De eerste tickets voor ODK-FEST 2027 komen binnenkort online. Volg ons op Instagram of Facebook, zodat je er als eerste bij bent!" },
+    { datum: "2026-12-02", type: "algemeen", titel: "Het thema voor 2027: The final chapter", tekst: "ODK-FEST 2027 krijgt een thema met een knipoog: The final chapter. Bekijk de teaser op Instagram!", link: "https://www.instagram.com/odk_fest/reel/Dgc-8F5I6IP/", linkLabel: "Bekijk de teaser" },
+    { datum: "2026-11-06", type: "algemeen", titel: "Save the date: 16 & 17 juli 2027", tekst: "OverDreven Kitsch komt terug! We vieren ons 5-jarig bestaan met een jubileumeditie. Zet het in je agenda en deel het met je vrienden." }
   ],
 
   // Vorige edities: aftermovies en foto's. Nieuwste bovenaan.
   edities: [
+    { jaar: "2026", naam: "OverDreven Kitsch", links: [
+      { label: "Aftermovie", url: "https://www.instagram.com/odk_fest/reel/DbD9aKvCse7/" },
+      { label: "Foto's vrijdag (deel 1)", url: "https://www.facebook.com/media/set/?set=a.978293701865088&type=3" },
+      { label: "Foto's vrijdag (deel 2)", url: "https://www.facebook.com/media/set/?set=a.978315868529538&type=3" },
+      { label: "Foto's zaterdag (deel 1)", url: "https://www.facebook.com/media/set/?set=a.978338225193969&type=3" },
+      { label: "Foto's zaterdag (deel 2)", url: "https://www.facebook.com/media/set/?set=a.978361078525017&type=3" }
+    ]},
     { jaar: "2025", naam: "OverDreven Kitsch", links: [
       { label: "Aftermovie", url: "https://next.frame.io/share/7366b97e-64ce-4254-a29d-71af11b8f1d4/view/9131eb2c-1c6f-4d41-8242-7a80bbcba723" },
       { label: "Foto's vrijdag", url: "https://www.facebook.com/media/set/?set=a.681521928208935&type=3" },

@@ -51,6 +51,7 @@
   // ---------- Gedeelde gegevens ----------
   all(".editie").forEach(e => (e.textContent = S.editie));
   all(".plaats").forEach(e => (e.textContent = S.plaats));
+  all(".thema").forEach(e => { if (S.thema) e.textContent = S.thema; else e.remove(); });
   if (S.data) all(".data").forEach(e => (e.textContent = S.data));
   all(".mail").forEach(a => { a.href = `mailto:${S.email}`; a.textContent = S.email; });
   all(".sample").forEach(e => { if (S.voorbeeld) e.textContent = "Voorbeeldinhoud: de artiesten en het nieuws van 2026."; else e.remove(); });
