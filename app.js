@@ -26,7 +26,7 @@
     ["faq", "faq.html", "FAQ"]
   ];
   $("top").innerHTML = `
-    <a class="logo" href="index.html">ODK-FEST</a>
+    <a class="logo" href="index.html"><img src="img/logo-yellow.png" alt="" width="36" height="37">ODK-FEST</a>
     <nav class="scroll" aria-label="Hoofdmenu">
       ${menu.map(([id, href, label]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
     </nav>
@@ -35,7 +35,7 @@
   $("foot").innerHTML = `
     <div class="wrap foot-grid">
       <div>
-        <p class="logo big">ODK-FEST</p>
+        <p class="logo big"><img src="img/logo-yellow.png" alt="" width="64" height="65">ODK-FEST</p>
         <p>Overdreven Kitsch · <span class="plaats"></span></p>
       </div>
       <div>
@@ -68,7 +68,7 @@
   });
 
   // Foto of kleurvlak met beginletter
-  const tints = ["#ff2f87", "#0a9e94", "#ffb627", "#3a0a20", "#e8174f"];
+  const tints = ["#ff0080", "#0a9e94", "#ffb627", "#3a0a20", "#e8174f"];
   const pic = (a, i) => a.foto
     ? `<img class="pic" src="${esc(a.foto)}" alt="${esc(a.naam)}" loading="lazy">`
     : `<div class="pic blank" style="background:${tints[i % tints.length]}" aria-hidden="true">${esc(a.naam.replace(/^(DJ|The)\s+/i, "").charAt(0))}</div>`;
@@ -152,7 +152,7 @@
     for (let k = -5; k <= 5; k++) add("tiles", "ellipse", { cx: 250, cy: 165, rx: Math.abs(k) * 21 || 0.5, ry: 105 });
     [[215, 120, 6], [290, 105, 4], [200, 200, 3.5], [310, 190, 5], [255, 145, 3]].forEach(([cx, cy, r], i) =>
       add("glints", "circle", { cx, cy, r, style: `animation-delay:${i * 0.45}s` }));
-    const cols = ["#ffd23f", "#2fd3c7", "#ffffff", "#3a0a20"];
+    const cols = ["#ffd600", "#2fd3c7", "#ffffff", "#3a0a20"];
     [[40, 60], [460, 40], [30, 250], [470, 210], [120, 300], [380, 290], [60, 400], [140, 30], [360, 20], [20, 150]].forEach(([x, y], i) =>
       add("confetti", "rect", { x, y, width: 12, height: 6, rx: 2, fill: cols[i % 4], transform: `rotate(${(i * 37) % 90} ${x} ${y})` }));
   }
