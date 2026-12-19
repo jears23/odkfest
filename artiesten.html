@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artiesten · ODK-FEST</title>
+<meta name="claude:search" content="Full artist list of a kitsch theme festival, grouped per festival day with headliners first. Each artist has a card with a photo or colour block and a short introduction, and visitors can filter by day. Hot pink and deep red poster style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="artiesten">
+
+<header class="top" id="top"></header>
+
+<section class="band page-head">
+  <div class="wrap">
+    <h1>Artiesten <span class="editie">2027</span></h1>
+    <p class="lead">Alle namen die op ODK-FEST staan, per dag.</p>
+    <p class="sample"></p>
+    <div class="filters" id="filters" role="group" aria-label="Filter op dag"></div>
+  </div>
+</section>
+
+<section class="band artists-band">
+  <div class="wrap" id="artists"></div>
+</section>
+
+<footer class="band foot" id="foot"></footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

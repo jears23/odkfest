@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODK-FEST</title>
+<meta name="claude:search" content="Multi-page website for a two-day kitsch theme festival in Maasmechelen, Belgium. The home page shows the latest announced artists as news, past editions with aftermovies, and links to the full artist list, location, partners and FAQ pages. Hot pink poster style with a hand-drawn disco ball, striped festival tent and flamingo.">
+<meta name="description" content="ODK-FEST — Overdreven Kitsch. Het tweedaagse themafestival in Maasmechelen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<header class="top" id="top"></header>
+
+<section class="hero band">
+  <div class="hero-text">
+    <p class="kicker">Overdreven Kitsch</p>
+    <h1>ODK&#8209;FEST <span class="editie">2027</span></h1>
+    <p class="lead">Het warmste, gekste en snelst groeiende festival van Maasmechelen. Twee dagen themafeest met schlagers, disco en de beste DJ's.</p>
+    <p class="when"><strong class="data">Data volgen binnenkort</strong> · <span class="plaats">Maasmechelen</span></p>
+    <div class="actions">
+      <a class="btn ticket-btn main" href="#">Tickets binnenkort</a>
+      <a class="btn ghost" href="artiesten.html">Bekijk de artiesten</a>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 500 470" role="img" aria-label="Discobal boven een gestreepte festivaltent met een flamingo">
+    <defs>
+      <radialGradient id="ball" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#8d93a6"/>
+      </radialGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe066"/>
+        <stop offset="1" stop-color="#ffb627"/>
+      </linearGradient>
+      <clipPath id="ballClip"><circle cx="250" cy="165" r="105"/></clipPath>
+    </defs>
+    <g id="rays" fill="url(#sun)" opacity=".9"></g>
+    <ellipse cx="250" cy="452" rx="250" ry="26" fill="#c8135f" opacity=".55"/>
+    <g>
+      <path d="M95 445 L95 330 L405 330 L405 445 Z" fill="#fff"/>
+      <g id="stripes" fill="#e8174f"></g>
+      <path d="M220 445 Q250 360 280 445 Z" fill="#3a0a20"/>
+      <path d="M70 335 Q250 210 430 335 Q250 312 70 335 Z" fill="#e8174f"/>
+      <path d="M70 335 Q160 300 250 252 Q190 300 160 333 Z" fill="#fff" opacity=".9"/>
+      <path d="M250 252 Q310 300 340 333 Q395 330 430 335 Q340 290 250 252Z" fill="#fff" opacity=".9"/>
+      <path d="M70 335 Q250 312 430 335 L430 346 Q250 324 70 346 Z" fill="#ffd23f"/>
+      <rect x="95" y="440" width="310" height="6" fill="#000" opacity=".15"/>
+    </g>
+    <line x1="250" y1="0" x2="250" y2="62" stroke="#3a0a20" stroke-width="4"/>
+    <circle cx="250" cy="165" r="105" fill="url(#ball)"/>
+    <g id="tiles" clip-path="url(#ballClip)" stroke="#5d6275" stroke-width="1.4" fill="none" opacity=".7"></g>
+    <path d="M250 60 A105 105 0 0 1 355 165 A105 105 0 0 1 250 270 A130 105 0 0 0 250 60Z" fill="#3a3f52" opacity=".25"/>
+    <g id="glints" fill="#fff"></g>
+    <g transform="translate(395 250)">
+      <line x1="2" y1="80" x2="-4" y2="198" stroke="#ff5fa2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8 80 L22 140 L6 150" stroke="#ff5fa2" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="6" cy="62" rx="42" ry="26" fill="#ff5fa2"/>
+      <path d="M-28 58 Q-10 80 30 70 Q10 64 -28 58Z" fill="#e8337f"/>
+      <path d="M38 56 Q58 20 40 -10 Q28 -36 46 -48" stroke="#ff5fa2" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="-50" r="13" fill="#ff5fa2"/>
+      <path d="M60 -54 Q78 -50 74 -34 Q70 -40 61 -44Z" fill="#3a0a20"/>
+      <circle cx="52" cy="-54" r="2.6" fill="#3a0a20"/>
+    </g>
+    <g id="confetti"></g>
+  </svg>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head-row">
+      <h2>Laatste nieuws</h2>
+      <a class="btn" href="artiesten.html">Alle artiesten</a>
+    </div>
+    <p class="sample"></p>
+    <div id="news" class="news"></div>
+  </div>
+</section>
+
+<section class="band edities">
+  <div class="wrap">
+    <h2>Herbeleef de legendarische edities</h2>
+    <div id="eds" class="eds"></div>
+  </div>
+</section>
+
+<section class="band tiles">
+  <div class="wrap quick">
+    <a href="locatie.html"><strong>Locatie</strong><span>Hoe geraak je er?</span></a>
+    <a href="partners.html"><strong>Partners</strong><span>Word sponsor van ODK</span></a>
+    <a href="faq.html"><strong>FAQ</strong><span>Vragen en huisregels</span></a>
+  </div>
+</section>
+
+<footer class="band foot" id="foot"></footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
