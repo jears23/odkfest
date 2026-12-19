@@ -99,11 +99,11 @@ const SITE = {
     { foto: "img/sfeer-1.jpg", alt: "Een volle festivalweide voor het podium in de zomerzon" },
     { foto: "img/sfeer-2.jpg", alt: "Publiek met de handen in de lucht, met bloemenkransen en hoedjes" },
     { foto: "img/sfeer-3.jpg", alt: "Optreden op het podium voor een volle tent" },
-    { foto: "img/sfeer-4.jpg", alt: "Een vriendengroep in bijpassende bloemenoutfits" },
+    { foto: "img/sfeer-4.jpg", alt: "Feestend publiek 's avonds onder de lichtslingers" },
     { foto: "img/sfeer-5.jpg", alt: "Lasershow boven het publiek in de tent" },
     { foto: "img/sfeer-6.jpg", alt: "De ingang met het bord 'Welkom op Overdreven Kitsch'" },
     { foto: "img/sfeer-8.jpg", alt: "Een danseres in een rood lippenkostuum op het podium" },
-    { foto: "img/sfeer-7.jpg", alt: "Feestvierders in kleurrijke kitschoutfits op de weide" }
+    { foto: "img/sfeer-7.jpg", alt: "Het festivalterrein bij zonsondergang" }
   ],
 
   // Locatie. Zet bekend op true zodra de locatie aangekondigd is en vul de velden in.
