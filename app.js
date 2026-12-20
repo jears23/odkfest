@@ -34,11 +34,15 @@
 
   // Gele balk bovenaan (SITE.banner)
   if (S.banner && S.banner.tekst) {
+    // De tekst loopt als lichtkrant van rechts naar links; twee identieke helften = naadloze lus.
     const B = S.banner, extern = /^https?:/.test(B.link || "");
-    const inner = `<span>${esc(B.tekst)}</span>${B.link ? `<strong>${esc(B.linkLabel || "Lees meer")} →</strong>` : ""}`;
+    const label = B.link ? `${B.tekst} ${B.linkLabel || "Lees meer"}` : B.tekst;
+    const item = `<span class="banner-item">${esc(B.tekst)}${B.link ? ` <strong>${esc(B.linkLabel || "Lees meer")} →</strong>` : ""}</span>`;
+    const half = `<span class="banner-half">${item.repeat(6)}</span>`;
+    const inner = `<span class="banner-track" aria-hidden="true">${half}${half}</span>`;
     $("top").insertAdjacentHTML("beforebegin", B.link
-      ? `<a class="banner" href="${esc(B.link)}"${extern ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
-      : `<p class="banner">${inner}</p>`);
+      ? `<a class="banner" href="${esc(B.link)}" aria-label="${esc(label)}"${extern ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
+      : `<p class="banner" aria-label="${esc(label)}" role="note">${inner}</p>`);
   }
 
   $("foot").innerHTML = `
