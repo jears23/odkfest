@@ -12,7 +12,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + var(--banner-h,0px))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
@@ -26,9 +26,9 @@ h3{margin:0 0 .3em;font-size:20px}
 .note{opacity:.8}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--deep);color:#fff}
+.top{position:sticky;top:var(--banner-h,0px);z-index:10;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--deep);color:#fff}
 /* banner: lichtkrant van rechts naar links */
-.banner{display:block;overflow:hidden;margin:0;padding:10px 0;background:var(--gold);color:#2a0718;font-weight:700;font-size:17px;text-decoration:none;border-bottom:3px solid #2a0718;white-space:nowrap}
+.banner{position:sticky;top:0;z-index:11;display:block;overflow:hidden;margin:0;padding:10px 0;background:var(--gold);color:#2a0718;font-weight:700;font-size:17px;text-decoration:none;border-bottom:3px solid #2a0718;white-space:nowrap}
 .banner-track{display:flex;width:max-content;animation:banner-loop 40s linear infinite}
 .banner-half{display:flex}
 .banner-item{padding-right:56px;position:relative}
@@ -115,7 +115,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .filters button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .day-block+.day-block{margin-top:clamp(40px,6vw,80px)}
 .artist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
-.artist{background:var(--card);border:3px solid var(--ink);border-radius:20px;overflow:hidden;scroll-margin-top:90px}
+.artist{background:var(--card);border:3px solid var(--ink);border-radius:20px;overflow:hidden;scroll-margin-top:calc(90px + var(--banner-h,0px))}
 .artist .pic{border-bottom:3px solid var(--ink)}
 .artist-body{padding:16px 18px 20px}
 .artist h3{font-size:22px}
@@ -179,7 +179,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .faq-nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:3px solid #fff;border-radius:99px;font-weight:700;text-decoration:none}
 .faq-nav a:hover{background:#fff;color:var(--deep)}
 .faq-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(24px,4vw,56px);align-items:start}
-.faq-cat{scroll-margin-top:90px}
+.faq-cat{scroll-margin-top:calc(90px + var(--banner-h,0px))}
 .faq-cat+.faq-cat{margin-top:clamp(28px,4vw,44px)}
 .faq-cat h2{font-size:clamp(28px,3.5vw,38px);color:var(--pink)}
 .faq-list details{background:var(--card);border:3px solid var(--ink);border-radius:16px;margin-bottom:10px;transition:box-shadow .15s}
@@ -190,11 +190,11 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .faq-list details[open] summary::after{transform:rotate(45deg)}
 .faq-list details p{margin:0;padding:0 18px 18px;max-width:42em}
 .faq-list details a,.rule-card a{color:var(--pink);font-weight:700}
-.ask{position:sticky;top:90px;background:var(--turq);color:#fff;border-radius:24px;padding:24px;font-size:18px}
+.ask{position:sticky;top:calc(90px + var(--banner-h,0px));background:var(--turq);color:#fff;border-radius:24px;padding:24px;font-size:18px}
 .ask p{margin:0 0 6px}
 .ask a{color:#fff;font-weight:800}
 @media(max-width:860px){.faq-wrap{grid-template-columns:1fr}.ask{position:static}}
-.rules-band{background:var(--soft);scroll-margin-top:72px}
+.rules-band{background:var(--soft);scroll-margin-top:calc(72px + var(--banner-h,0px))}
 .rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
 .rule-card{background:var(--card);border-radius:20px;padding:22px}
 .rule-card h3{display:flex;align-items:center;gap:10px}

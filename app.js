@@ -43,6 +43,11 @@
     $("top").insertAdjacentHTML("beforebegin", B.link
       ? `<a class="banner" href="${esc(B.link)}" aria-label="${esc(label)}"${extern ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
       : `<p class="banner" aria-label="${esc(label)}" role="note">${inner}</p>`);
+    // De balk blijft bovenaan plakken; de menubalk schuift er net onder (--banner-h).
+    const bar = $("top").previousElementSibling;
+    const zetHoogte = () => document.documentElement.style.setProperty("--banner-h", bar.offsetHeight + "px");
+    zetHoogte();
+    new ResizeObserver(zetHoogte).observe(bar);
   }
 
   $("foot").innerHTML = `
