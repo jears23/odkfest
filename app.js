@@ -32,6 +32,15 @@
     </nav>
     <a class="btn small ticket-btn" href="#">Tickets</a>`;
 
+  // Gele balk bovenaan (SITE.banner)
+  if (S.banner && S.banner.tekst) {
+    const B = S.banner, extern = /^https?:/.test(B.link || "");
+    const inner = `<span>${esc(B.tekst)}</span>${B.link ? `<strong>${esc(B.linkLabel || "Lees meer")} →</strong>` : ""}`;
+    $("top").insertAdjacentHTML("beforebegin", B.link
+      ? `<a class="banner" href="${esc(B.link)}"${extern ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
+      : `<p class="banner">${inner}</p>`);
+  }
+
   $("foot").innerHTML = `
     <div class="wrap foot-grid">
       <div>

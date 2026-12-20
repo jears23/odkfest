@@ -18,6 +18,10 @@ const SITE = {
     { naam: "WhatsApp", url: "https://wa.me/32477839162" }
   ],
 
+  // Gele balk bovenaan elke pagina, bv. { tekst: "De tickets zijn online!", link: "https://...", linkLabel: "Koop je tickets" }.
+  // Leeg (null) = geen balk. link en linkLabel zijn optioneel.
+  banner: null,
+
   // Zet op true om onder de titels een melding "voorbeeldinhoud" te tonen.
   voorbeeld: false,
 
@@ -244,6 +248,7 @@ const SITE = {
 if (Date.now() >= Date.parse("2026-12-20T19:30:00+01:00")) {
   const url = atob("aHR0cHM6Ly9vdmVyZHJldmVuLWtpdHNjaC10aGUtZmluYWwtY2hhcHRlci50aWNrZXRncmlkLmlv");
   SITE.ticketUrl = url;
+  SITE.banner = { tekst: "De tickets voor ODK-FEST 2027 zijn online!", link: url, linkLabel: "Koop je tickets" };
   SITE.nieuws.unshift({ datum: "2026-12-20", type: "tickets", titel: "De tickets zijn online!", tekst: "De ticketverkoop voor ODK-FEST 2027 is gestart. Wees er snel bij en haal je tickets voor The final chapter!", link: url, linkLabel: "Koop je tickets" });
   const tickets = SITE.faq.find(c => c.categorie === "Tickets").vragen;
   tickets[0].antwoord = tickets[0].antwoord.replace(" De ticketverkoop voor 2027 is nog niet gestart.", "");

@@ -27,6 +27,9 @@ h3{margin:0 0 .3em;font-size:20px}
 
 /* header */
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--deep);color:#fff}
+.banner{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:0;padding:10px max(5vw,16px);background:var(--gold);color:#2a0718;font-weight:700;font-size:17px;text-align:center;text-decoration:none;border-bottom:3px solid #2a0718}
+.banner strong{text-decoration:underline;text-underline-offset:3px}
+a.banner:hover strong{color:var(--pink)}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:26px;margin:0;text-decoration:none;color:var(--gold);white-space:nowrap}
 .logo img{height:36px;width:auto}
 .top nav{display:flex;gap:4px;flex:1}
