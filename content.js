@@ -54,6 +54,7 @@ const SITE = {
     - foto, link en linkLabel zijn optioneel.
   */
   nieuws: [
+    { datum: "2026-12-20", type: "locatie", titel: "Vertrouwd terrein", tekst: "ODK-FEST 2027 vindt opnieuw plaats op de festivalweide aan de Ganzenpoelstraat in Maasmechelen. Dezelfde plek als vorig jaar, nog meer kitsch!", link: "locatie.html", linkLabel: "Bekijk de locatie" },
     { datum: "2026-12-13", type: "tickets", titel: "Eerste tickets binnenkort online", tekst: "De eerste tickets voor ODK-FEST 2027 komen binnenkort online. Volg ons op Instagram of Facebook, zodat je er als eerste bij bent!" },
     { datum: "2026-12-02", type: "algemeen", titel: "Het thema voor 2027: The final chapter", tekst: "ODK-FEST 2027 krijgt een thema met een knipoog: The final chapter. Bekijk de teaser op Instagram!", link: "https://www.instagram.com/odk_fest/reel/Dgc-8F5I6IP/", linkLabel: "Bekijk de teaser" },
     { datum: "2026-11-06", type: "algemeen", titel: "Save the date: 16 & 17 juli 2027", tekst: "OverDreven Kitsch komt terug! We vieren ons 5-jarig bestaan met een jubileumeditie. Zet het in je agenda en deel het met je vrienden." }
@@ -108,12 +109,12 @@ const SITE = {
 
   // Locatie. Zet bekend op true zodra de locatie aangekondigd is en vul de velden in.
   locatie: {
-    bekend: false,
-    naam: "",          // bv. "Festivalweide"
-    adres: "",         // bv. "achter de Ganzenpoelstraat, Maasmechelen"
-    navigeer: "",      // straat voor de gps, bv. "Elisabeth Gruytersdreef"
-    tekst: "",         // korte uitleg, hoe je er geraakt
-    mapsUrl: ""        // link naar Google Maps
+    bekend: true,
+    naam: "Festivalweide",                            // naam van de plek
+    adres: "Ganzenpoelstraat z/n, Maasmechelen",      // adres zoals op de affiche
+    navigeer: "Elisabeth Gruytersdreef",              // straat voor de gps
+    tekst: "ODK-FEST 2027 strijkt opnieuw neer op de festivalweide aan de Ganzenpoelstraat in Maasmechelen, net als vorig jaar. Navigeer naar de Elisabeth Gruytersdreef en volg vanaf daar de borden.",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Elisabeth+Gruytersdreef+Maasmechelen"
   },
 
   /*
@@ -129,7 +130,7 @@ const SITE = {
   */
   faq: [
     { categorie: "Algemeen", vragen: [
-      { vraag: "Waar en wanneer vindt ODK-FEST plaats?", antwoord: "ODK-FEST is een tweedaags themafestival in Maasmechelen. De data en de locatie van de editie 2027 maken we binnenkort bekend via deze website en onze socials." }
+      { vraag: "Waar en wanneer vindt ODK-FEST plaats?", antwoord: "ODK-FEST 2027 vindt plaats op 16 en 17 juli 2027, op de festivalweide aan de Ganzenpoelstraat in Maasmechelen." }
     ]},
     { categorie: "Toegang", vragen: [
       { vraag: "Vanaf welk tijdstip is het terrein toegankelijk?", antwoord: "De openingsuren maken we bekend samen met de timetable." },
@@ -144,7 +145,7 @@ const SITE = {
       { vraag: "Ik heb een verkeerd e-mailadres opgegeven. Wie kan me helpen?", antwoord: "Neem contact op via organisatie@odkfest.be. We helpen je zo snel mogelijk verder." }
     ]},
     { categorie: "Bereikbaarheid & parking", vragen: [
-      { vraag: "Hoe geraak ik op het festival?", antwoord: "Zodra de locatie van 2027 bekend is, vind je de route en het adres voor je gps op de pagina Locatie." },
+      { vraag: "Hoe geraak ik op het festival?", antwoord: "Navigeer naar de Elisabeth Gruytersdreef in Maasmechelen en volg daar de borden. Meer info vind je op de pagina Locatie." },
       { vraag: "Is er een fietsenstalling?", antwoord: "Ja, aan de ingang van het festivalterrein is er een fietsenstalling." },
       { vraag: "Waar kan ik mijn wagen parkeren?", antwoord: "Er is een betalende parking vlak bij het festivalterrein. Volg de bewegwijzering bij aankomst." }
     ]},
