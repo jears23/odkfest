@@ -238,3 +238,14 @@ const SITE = {
     ]}
   ]
 };
+
+// Tijdelijke tijdschakelaar: de ticketverkoop start op 20 december 2026 om 19:30.
+// Na de lancering: zet de link gewoon in ticketUrl, het nieuws en de FAQ, en verwijder dit blok.
+if (Date.now() >= Date.parse("2026-12-20T19:30:00+01:00")) {
+  const url = atob("aHR0cHM6Ly9vdmVyZHJldmVuLWtpdHNjaC10aGUtZmluYWwtY2hhcHRlci50aWNrZXRncmlkLmlv");
+  SITE.ticketUrl = url;
+  SITE.nieuws.unshift({ datum: "2026-12-20", type: "tickets", titel: "De tickets zijn online!", tekst: "De ticketverkoop voor ODK-FEST 2027 is gestart. Wees er snel bij en haal je tickets voor The final chapter!", link: url, linkLabel: "Koop je tickets" });
+  const tickets = SITE.faq.find(c => c.categorie === "Tickets").vragen;
+  tickets[0].antwoord = tickets[0].antwoord.replace(" De ticketverkoop voor 2027 is nog niet gestart.", "");
+  tickets[1].antwoord = tickets[1].antwoord.replace("De prijzen maken we bekend bij de start van de ticketverkoop.", "Alle prijzen vind je in onze online ticketshop.");
+}
