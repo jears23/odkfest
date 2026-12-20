@@ -58,7 +58,6 @@ const SITE = {
     - foto, link en linkLabel zijn optioneel.
   */
   nieuws: [
-    { datum: "2026-12-20", type: "locatie", titel: "Vertrouwd terrein", tekst: "ODK-FEST 2027 vindt opnieuw plaats op de festivalweide aan de Ganzenpoelstraat in Maasmechelen. Dezelfde plek als vorig jaar, nog meer kitsch!", link: "locatie.html", linkLabel: "Bekijk de locatie" },
     { datum: "2026-12-13", type: "tickets", titel: "Eerste tickets binnenkort online", tekst: "De eerste tickets voor ODK-FEST 2027 komen binnenkort online. Volg ons op Instagram of Facebook, zodat je er als eerste bij bent!" },
     { datum: "2026-12-02", type: "algemeen", titel: "Het thema voor 2027: The final chapter", tekst: "ODK-FEST 2027 krijgt een thema met een knipoog: The final chapter. Bekijk de teaser op Instagram!", link: "https://www.instagram.com/odk_fest/reel/Dgc-8F5I6IP/", linkLabel: "Bekijk de teaser" },
     { datum: "2026-11-06", type: "algemeen", titel: "Save the date: 16 & 17 juli 2027", tekst: "OverDreven Kitsch komt terug! We vieren ons 5-jarig bestaan met een jubileumeditie. Zet het in je agenda en deel het met je vrienden." }

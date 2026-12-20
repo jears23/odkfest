@@ -103,7 +103,7 @@
       ...Object.entries(groepen).map(([d, lijst]) => ({ datum: d, artiesten: lijst })),
       ...S.partners.filter(p => p.aangekondigd).map(p => ({ datum: p.aangekondigd, partner: p })),
       ...S.nieuws.map(n => ({ ...n }))
-    ].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 6);
+    ].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 4);
 
     if (!items.length) {
       $("news").innerHTML = `<div class="empty"><p>De eerste nieuwtjes voor ${esc(S.editie)} komen eraan. Volg ons op ${S.socials.slice(0, 2).map(s => ext(s.url, s.naam)).join(" of ")} om niets te missen.</p></div>`;

@@ -20,7 +20,7 @@ A static site with plain HTML, CSS and vanilla JS. There is no build step, frame
 | `CNAME` | `www.odkfest.be`, the custom domain for GitHub Pages. Do not remove it. |
 
 How the content fits together:
-- **Home news** merges three sources: artists grouped by their `aangekondigd` date, partners with `aangekondigd`, and `nieuws` items. They are sorted newest first, and the top 6 are shown.
+- **Home news** merges three sources: artists grouped by their `aangekondigd` date, partners with `aangekondigd`, and `nieuws` items. They are sorted newest first, and the top 4 are shown (one row on a laptop).
 - **`thema`** is the 2027 theme name, "The final chapter". It is a theme, **not** a farewell or last edition, so never word it as one. If it is empty, the label is hidden.
 - **`sfeer`** is the order of the atmosphere grid on the home page:
   - Item 1 is shown large and item 8 is wide.
