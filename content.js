@@ -10,7 +10,7 @@ const SITE = {
   thema: "The final chapter",
   plaats: "Maasmechelen",
   // Link naar de ticketverkoop. Leeg = knop toont "Tickets binnenkort".
-  ticketUrl: "",
+  ticketUrl: "https://overdreven-kitsch-the-final-chapter.ticketgrid.io",
   email: "organisatie@odkfest.be",
   socials: [
     { naam: "Instagram", url: "https://www.instagram.com/odk_fest/" },
@@ -20,7 +20,7 @@ const SITE = {
 
   // Gele balk bovenaan elke pagina, bv. { tekst: "De tickets zijn online!", link: "https://...", linkLabel: "Koop je tickets" }.
   // Leeg (null) = geen balk. link en linkLabel zijn optioneel.
-  banner: null,
+  banner: { tekst: "De tickets voor ODK-FEST 2027 zijn online!", link: "https://overdreven-kitsch-the-final-chapter.ticketgrid.io", linkLabel: "Koop je tickets" },
 
   // Zet op true om onder de titels een melding "voorbeeldinhoud" te tonen.
   voorbeeld: false,
@@ -58,6 +58,7 @@ const SITE = {
     - foto, link en linkLabel zijn optioneel.
   */
   nieuws: [
+    { datum: "2026-12-20", type: "tickets", titel: "De tickets zijn online!", tekst: "De ticketverkoop voor ODK-FEST 2027 is gestart. Wees er snel bij en haal je tickets voor The final chapter!", link: "https://overdreven-kitsch-the-final-chapter.ticketgrid.io", linkLabel: "Koop je tickets" },
     { datum: "2026-12-13", type: "tickets", titel: "Eerste tickets binnenkort online", tekst: "De eerste tickets voor ODK-FEST 2027 komen binnenkort online. Volg ons op Instagram of Facebook, zodat je er als eerste bij bent!" },
     { datum: "2026-12-02", type: "algemeen", titel: "Het thema voor 2027: The final chapter", tekst: "ODK-FEST 2027 krijgt een thema met een knipoog: The final chapter. Bekijk de teaser op Instagram!", link: "https://www.instagram.com/odk_fest/reel/Dgc-8F5I6IP/", linkLabel: "Bekijk de teaser" },
     { datum: "2026-11-06", type: "algemeen", titel: "Save the date: 16 & 17 juli 2027", tekst: "OverDreven Kitsch komt terug! We vieren ons 5-jarig bestaan met een jubileumeditie. Zet het in je agenda en deel het met je vrienden." }
@@ -140,8 +141,8 @@ const SITE = {
       { vraag: "Kan ik het festival verlaten en later terugkomen?", antwoord: "Binnen = binnen! Zodra je het festivalterrein verlaat, kan je niet meer terug binnen en is je ticket niet meer geldig." }
     ]},
     { categorie: "Tickets", vragen: [
-      { vraag: "Waar kan ik tickets kopen?", antwoord: "Tickets koop je online, via de knop \"Tickets\" op deze website of via de link in de bio van onze Facebook, Instagram en TikTok. De ticketverkoop voor 2027 is nog niet gestart." },
-      { vraag: "Hoeveel kosten de tickets?", antwoord: "De prijzen maken we bekend bij de start van de ticketverkoop. Tip: een weekendticket is voordeliger dan twee losse dagtickets." },
+      { vraag: "Waar kan ik tickets kopen?", antwoord: "Tickets koop je online, via de knop \"Tickets\" op deze website of via de link in de bio van onze Facebook, Instagram en TikTok." },
+      { vraag: "Hoeveel kosten de tickets?", antwoord: "Alle prijzen vind je in onze online ticketshop. Tip: een weekendticket is voordeliger dan twee losse dagtickets." },
       { vraag: "Moet ik mijn ticket afdrukken?", antwoord: "Nee, een digitale versie op je smartphone volstaat. Download je ticket op voorhand om problemen met slecht bereik te vermijden. Een screenshot werkt ook." },
       { vraag: "Kan ik last minute nog een ticket kopen aan de ingang?", antwoord: "Nee. Als er nog tickets beschikbaar zijn, kan je die enkel via onze online ticketshop kopen. Aan de ingang worden geen tickets verkocht, dus koop je ticket zeker op voorhand." },
       { vraag: "Ik ben mijn ticket kwijt, wat nu?", antwoord: "Neem contact op via organisatie@odkfest.be. We helpen je zo snel mogelijk verder." },
@@ -241,15 +242,3 @@ const SITE = {
     ]}
   ]
 };
-
-// Tijdelijke tijdschakelaar: de ticketverkoop start op 20 december 2026 om 19:30.
-// Na de lancering: zet de link gewoon in ticketUrl, het nieuws en de FAQ, en verwijder dit blok.
-if (Date.now() >= Date.parse("2026-12-20T19:30:00+01:00")) {
-  const url = atob("aHR0cHM6Ly9vdmVyZHJldmVuLWtpdHNjaC10aGUtZmluYWwtY2hhcHRlci50aWNrZXRncmlkLmlv");
-  SITE.ticketUrl = url;
-  SITE.banner = { tekst: "De tickets voor ODK-FEST 2027 zijn online!", link: url, linkLabel: "Koop je tickets" };
-  SITE.nieuws.unshift({ datum: "2026-12-20", type: "tickets", titel: "De tickets zijn online!", tekst: "De ticketverkoop voor ODK-FEST 2027 is gestart. Wees er snel bij en haal je tickets voor The final chapter!", link: url, linkLabel: "Koop je tickets" });
-  const tickets = SITE.faq.find(c => c.categorie === "Tickets").vragen;
-  tickets[0].antwoord = tickets[0].antwoord.replace(" De ticketverkoop voor 2027 is nog niet gestart.", "");
-  tickets[1].antwoord = tickets[1].antwoord.replace("De prijzen maken we bekend bij de start van de ticketverkoop.", "Alle prijzen vind je in onze online ticketshop.");
-}
